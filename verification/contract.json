@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 确定性物理仿真状态重放器，给定初始状态与输入力序列执行确定性步进并生成可核验轨迹哈希。",
+  "domain": "步数(0..8)、固定步长(0/10)与输入长度匹配共 24 组仿真重放验证。",
+  "mutant": [
+    "    if req.steps < 0 || req.steps > inputs.len {",
+    "    if req.steps < -1 || req.steps > inputs.len {"
+  ]
+}
