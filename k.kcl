@@ -1,6 +1,6 @@
 package {
     name = "sim_replay"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1520 K 仿真状态重放 (图形与媒体 / 物理与仿真)"
