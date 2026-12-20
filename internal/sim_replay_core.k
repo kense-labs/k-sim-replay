@@ -1,4 +1,4 @@
-namespace core;
+namespace sim_replay_core;
 
 import std;
 

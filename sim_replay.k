@@ -1,7 +1,7 @@
 namespace sim_replay;
 
 import std;
-import .internal.core;
+import .internal.sim_replay_core;
 
 struct ReplaySpec {
     init_pos: i64 = 0,
@@ -39,7 +39,7 @@ fn replay_steps(req: ReplaySpec&, inputs: const i64[:]) -> ReplayResult {
         for i in 0..req.steps {
             vel += inputs[i];
             pos += vel;
-            h = core::mix_state(h, pos, vel);
+            h = sim_replay_core::mix_state(h, pos, vel);
         }
     }
     return ReplayResult { ok: true, rc: 0, final_pos: pos, final_vel: vel, trace_hash: h };
