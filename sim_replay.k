@@ -18,14 +18,14 @@ struct ReplayResult {
     trace_hash: i64  = 0,
 }
 
-fn replay_diagnostic(rc: i64) -> const u8[:] {
+inline fn replay_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_time_step"; }
     if rc == 2 { return "invalid_replay_step_count"; }
     return "unknown_error";
 }
 
-fn replay_steps(req: ReplaySpec&, inputs: const i64[:]) -> ReplayResult {
+inline fn replay_steps(req: ReplaySpec&, inputs: const i64[:]) -> ReplayResult {
     if req.dt_ms < 0 {
         return ReplayResult { ok: false, rc: 1, .. };
     }
@@ -36,7 +36,9 @@ fn replay_steps(req: ReplaySpec&, inputs: const i64[:]) -> ReplayResult {
     var vel = req.init_vel;
     var h: i64 = 17;
     if req.dt_ms > 0 {
-        for i in 0..req.steps {
+        let steps = req.steps;
+        let lim = if steps < inputs.len { steps } else { inputs.len };
+        for i in 0..lim {
             vel += inputs[i];
             pos += vel;
             h = sim_replay_core::mix_state(h, pos, vel);
